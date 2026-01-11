@@ -1,0 +1,182 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #807c7c;
+}
+
+/* ЧЕРНЫЙ КОРПУС КАЛЬКУЛЯТОРА */
+.calc-container {
+  width: 320px;
+  background-color: #000000;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  border: 1px solid #4a5568;
+}
+
+.screen {
+    background-color: #fff;  
+    color: #000;             
+    height: 70px;            
+    margin-bottom: 15px;
+    padding: 0 15px;
+    font-size: 40px;         
+    font-weight: 300;
+    border-radius: 12px;     
+    border: 2px solid #e0e0e0;
+    
+    display: flex;            /* Flex контейнер */
+    justify-content: flex-end;/* Выравнивание по горизонтали */
+    align-items: center;      /* Вертикальное выравнивание по центру */
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.screen span {
+    display: block;
+    text-align: right;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+/* Уменьшение шрифта для очень длинных чисел */
+.screen span.large-number {
+    font-size: 50px;
+}
+
+.screen span.very-large-number {
+    font-size: 40px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 10px;               /* чуть меньше расстояние между кнопками */
+    height: 300px;           /* уменьшена общая высота кнопок */
+}
+
+/* Распределяем кнопки по сетке */
+.digits {
+    display: contents; /* Размещаем дочерние элементы напрямую в сетке */
+}
+
+.other {
+    display: contents; /* Размещаем дочерние элементы напрямую в сетке */
+}
+
+/* Позиционируем каждую кнопку вручную */
+/* Первый ряд: C ( ) / */
+.key.clear { grid-area: 1 / 1; }
+.key.bracket:nth-child(1) { grid-area: 1 / 2; } /* ( */
+.key.bracket:nth-child(2) { grid-area: 1 / 3; } /* ) */
+.key.operation:nth-child(4) { grid-area: 1 / 4; } /* / */
+
+/* Второй ряд: 7 8 9 × */
+.key.digit:nth-child(1) { grid-area: 2 / 1; } /* 7 */
+.key.digit:nth-child(2) { grid-area: 2 / 2; } /* 8 */
+.key.digit:nth-child(3) { grid-area: 2 / 3; } /* 9 */
+.key.operation:nth-child(3) { grid-area: 2 / 4; } /* × */
+
+/* Третий ряд: 4 5 6 - */
+.key.digit:nth-child(4) { grid-area: 3 / 1; } /* 4 */
+.key.digit:nth-child(5) { grid-area: 3 / 2; } /* 5 */
+.key.digit:nth-child(6) { grid-area: 3 / 3; } /* 6 */
+.key.operation:nth-child(2) { grid-area: 3 / 4; } /* - */
+
+/* Четвертый ряд: 1 2 3 + */
+.key.digit:nth-child(7) { grid-area: 4 / 1; } /* 1 */
+.key.digit:nth-child(8) { grid-area: 4 / 2; } /* 2 */
+.key.digit:nth-child(9) { grid-area: 4 / 3; } /* 3 */
+.key.operation:nth-child(1) { grid-area: 4 / 4; } /* + */
+
+/* Пятый ряд: 0 . = */
+.key.digit:nth-child(10) { grid-area: 5 / 1 / span 1 / span 2; } /* 0 */
+.key.digit:nth-child(11) { grid-area: 5 / 3; } /* . */
+.key.result { grid-area: 5 / 4; } /* = */
+
+/* Базовые стили кнопок */
+.key {
+    border: none;
+    border-radius: 50%;
+    font-size: 22px;          /* уменьшен размер текста */
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.1s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    min-height: 50px;         /* уменьшена высота кнопки */
+}
+/* Цвета кнопок */
+.key.digit {
+    background-color: #333;
+    color: #fff;
+}
+
+.key.digit:hover {
+    background-color: #555;
+}
+
+.key.digit:active {
+    background-color: #666;
+}
+
+/* Кнопка 0 (особый стиль) */
+.key.digit:nth-child(10) {
+    border-radius: 30px;
+    justify-content: flex-start;
+    padding-left: 20px;
+    text-align: left;
+}
+
+/* Операции */
+.key.operation, .key.result {
+    background-color: #ff8400;
+    color: #fff;
+    font-size: 32px;
+}
+
+.key.operation:hover, .key.result:hover {
+    background-color: #ffaa33;
+}
+
+.key.operation:active, .key.result:active {
+    background-color: #ffbb55;
+}
+
+/* Вспомогательные кнопки */
+.key.clear, .key.bracket {
+    background-color: #a5a5a5;
+    color: #000;
+    font-size: 24px;
+}
+
+.key.clear:hover, .key.bracket:hover {
+    background-color: #b5b5b5;
+}
+
+/* Активная операция */
+.key.operation.active, .key.result.active {
+    background-color: #fff;
+    color: #ff9500;
+}
+
+/* Эффект нажатия */
+.key:active {
+    transform: scale(0.92);
+}
+
+/* Скрытая кнопка */
+.key[style*="visibility: hidden"] {
+    display: none;
+}
